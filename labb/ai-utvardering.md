@@ -8,10 +8,19 @@
 
 | PR | Punkt ur kommentaren (kort) | Träff / miss / oavgjord | Varför |
 |---|---|---|---|
-| A · Redigera anteckningar | | | |
-| B · Total och sortering | | | |
+| A · Redigera anteckningar | `PUT /:id/notes` inloggad användare kan redigera det de inte äger  | Träff | Enda check är att användaren är inloggad. Ingen check att de äger de som de vill ändra på |
+| A · Redigera anteckningar | v-html med tour.notes ger lagrad XSS | Träff | vue docs varnar om detta också, vi gör ingen sanitizing någonstans |
+| A · Redigera anteckningar | notes från req.body valideras inte | Träff | det finns ingen validerings kod |
+| A · Redigera anteckningar | client `put` kontrollerar inte `res.ok` | Träff | det stämmer men `del` och `post` gör inte det heller, åtgärd kan kräva större refaktorering av api.ts |
+| A · Redigera anteckningar | `draft` sätts först efter foton hämtats  | Träff | om det blir fel vid foto hämtning så sätts aldrig draft, det är ett problem |
+| A · Redigera anteckningar | `saved` återställs aldrig | Träff | `saved` sätts endast till `false` när den skapas |
+| A · Redigera anteckningar | form saknar vikgtiga accessabilitets saker  | Träff | alla form elements behöver label. kan själv inte säga hur aria=live och role=status fungerar. |
+| B · Total och sortering | array sorteras på plats istället för kopia | Träff | vi ska returnera ny array så toSorted borde användas. |
+| B · Total och sortering | sorterings knapp kan inte fokuseras av tangentbord | Träff | behövs för a11y |
 
 **Det vi hittade i PR B som modellen inte tog upp:**
+
+Jag hittade inget.
 
 ## 2. Testgenereringen
 
