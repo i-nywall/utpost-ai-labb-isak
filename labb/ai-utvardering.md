@@ -26,14 +26,22 @@ Jag hittade inget.
 
 | | Antal tester | Gröna | Röda |
 |---|---|---|---|
-| Skrivna ur koden (`duration.ai.test.ts`) | | | |
-| Skrivna ur specen (`duration.spec.test.ts`), före lagningen | | | |
-| Skrivna ur specen, efter lagningen | | | |
+| Skrivna ur koden (`duration.ai.test.ts`) | 21 | 21 | 0 |
+| Skrivna ur specen (`duration.spec.test.ts`), före lagningen | 24 | 17 | 7 |
+| Skrivna ur specen, efter lagningen | 24 | 24 | 0 |
 
 **Ett test som var rött av rätt skäl, och vad som var fel i koden:**
-
+test som kolla at en vandring på exakt 15km skulle få rast var rött.
+Koden använde `>` istället för `>=`
+```ts
+// fel
+if (lengthKm > LONG_TOUR_KM)
+// rätt
+if (lengthKm >= LONG_TOUR_KM)
+```
 **Ett genererat test vi strök eller skrev om, och varför:**
 
+inget. de skrivna utan spec får tas bort nu.
 ## 3. Felanalysen
 
 | | |
