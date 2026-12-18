@@ -46,15 +46,17 @@ inget. de skrivna utan spec får tas bort nu.
 
 | | |
 |---|---|
-| Jobbet som blev rött | |
-| Modellens förklaring, i en mening | |
-| Stämde den? | |
-| Det vi behövde veta som inte stod i loggen | |
+| Jobbet som blev rött | Kvalitet |
+| Modellens förklaring, i en mening | codegen saknar fält `distanceM` på Tour typen men klienten använder den. |
+| Stämde den? | Ja, vi tog bort `distanceM`  |
+| Det vi behövde veta som inte stod i loggen | vad som skapade felet. modellen gissar på att det antingen var ett nytt fält som klienten frågar efter eller att den fanns i schemat och döpts om eller tagits bort. |
 
 ## Duellen
 
 | Vårt planterade fel (en mening) | Hittade granskaren det? | Hittade motståndarparet det? |
 |---|---|---|
-| | | |
+| fält döptes om i schema men inte i klient | granskaren hittade det och föreslog fix | |
 
 **Varför hittade, eller missade, modellen det?**
+PR-check modellen hittade det, den kan se hela koden.
+Felchecks modellen kunde bara gissa vad problemet var. den kunde inte se källkoden.
